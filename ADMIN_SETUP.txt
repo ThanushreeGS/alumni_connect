@@ -1,0 +1,33 @@
+ALUMNI CONNECT - ADMIN FILES ONLY
+
+This package contains only the files needed for the admin pages.
+It does NOT replace your student/alumni pages or your existing database connection.
+
+FILES TO COPY
+1. admin_dashboard.php       -> project root
+2. admin_alumni_records.php  -> project root
+3. admin_events.php          -> project root
+4. php/helpers.php           -> project_root/php/helpers.php
+5. assets/css/app.css        -> project_root/assets/css/app.css
+
+IMPORTANT
+- Keep your existing php/db.php. The admin pages use it and expect it to create a mysqli connection named $conn.
+- Do not replace your existing database or import a new full database just for these files.
+- These pages expect the existing tables: users, alumni_records, connection_requests, and events.
+- The events table should contain: title, description, event_date, location, created_by.
+
+MAKE YOUR EXISTING ACCOUNT AN ADMIN
+First register an account normally, then in phpMyAdmin select alumni_connect > SQL and run:
+
+UPDATE users SET role = 'admin' WHERE email = 'YOUR_REGISTERED_EMAIL';
+
+Replace YOUR_REGISTERED_EMAIL with the actual email address.
+If MySQL reports an invalid enum value for role, the users.role column's allowed values need to include 'admin' before running this update. Do not change the database blindly; check the column structure first.
+
+OPEN ADMIN DASHBOARD
+http://localhost/alumni_connect/admin_dashboard.php
+
+LOGIN REQUIREMENT
+Log out and log in again after changing the role so the PHP session refreshes and contains role = admin.
+
+If you see "You are not allowed to access this page", the logged-in session is not an admin session. Log out, verify the users.role value in phpMyAdmin, then log in again.

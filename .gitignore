@@ -1,0 +1,25 @@
+
+# Secret files
+.env
+.env.*
+!.env.example
+
+# Database backups
+database/
+*.sql
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+# Local configuration and sensitive credentials
+php/db.php
